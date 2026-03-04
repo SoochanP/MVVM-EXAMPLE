@@ -5,21 +5,90 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="1400" Width="800">
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-
-        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0"/>
+        <DockPanel Grid.Row="0">
+            <TextBox Text="예제 1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+        </DockPanel>
 
         <StackPanel Grid.Row="1"  Orientation="Horizontal" Margin="0,5,5,0">
-            <TextBlock Text="아래쪽" Width="30" Height="20"/>
+            <TextBlock Text="예제2" Width="30" Height="20"/>
             <Button Content="저장" Command="{Binding SaveCommand}" Margin="5,5,5,5" Width="30" Height=" 20" />
+            <TextBlock Text="{Binding Status, UpdateSourceTrigger=PropertyChanged}" Width="50" Height="20"/>
             <Button Content="로드" Command="{Binding LoadCommand}" Margin="5,5,5,5" Width="30" Height=" 20"/>
         </StackPanel>
-        <TextBlock Text="아래쪽2" Grid.Row="2"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <TextBlock Text="예제3" Width="30" Height="20"/>
+            <ListBox ItemsSource="{Binding Items}" Width="100" Height="100"/>
+            <Button Content="Add" Command="{Binding AddCommand}" Width="30" Height="30"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+            <TextBlock Text="예제3"/>
+            <DockPanel Margin="0,0,12,0">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button Content="Add" Width="80" Margin="0,0,8,0" Command="{Binding AddPersonCommand}"></Button>
+                    <Button Content="Del" Width="80" Margin="0,0,8,0" Command="{Binding DeletePersonCommand}"></Button>
+                </StackPanel>
+                <ListView ItemsSource="{Binding People}" SelectedItem="{Binding SelectedPerson, Mode=TwoWay}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Name" Width="120" DisplayMemberBinding="{Binding Name}"/>
+                            <GridViewColumn Header="Age" Width="60" DisplayMemberBinding="{Binding Age}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </DockPanel>
+            <Border Grid.Column="1" Padding="12" BorderThickness="1" BorderBrush="Gray" Width="520">
+                <StackPanel>
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="Editor" Margin="0,0,0,12"/>
+                    <TextBlock Text="Name" />
+                    <TextBox Margin="0,4,0,12"
+                         Text="{Binding SelectedPerson.Name, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Age" />
+                    <TextBox Margin="0,4,0,12"
+                         Text="{Binding SelectedPerson.Age, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="4">
+            <TextBlock Text="Search" />
+            <TextBox Margin="0,4,0,0" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
+            <ListView ItemsSource="{Binding PeopleView}" SelectedItem="{Binding SelectedPerson, Mode=TwoWay}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Person" Width="260">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                                        <TextBlock Opacity="0.7" Text="{Binding Age, StringFormat=Age: {0}}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Action" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Delete" Command="{Binding DataContext.DeletePersonCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                            CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </StackPanel>
     </Grid>
 </Window>
