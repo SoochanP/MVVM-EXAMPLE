@@ -15,9 +15,10 @@
 
         <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Grid.Row="0"/>
 
-        <StackPanel Grid.Row="1">
-            <TextBlock Text="아래쪽"/>
+        <StackPanel Grid.Row="1"  Orientation="Horizontal" Margin="0,5,5,0">
+            <TextBlock Text="아래쪽" Width="30" Height="20"/>
             <Button Content="저장" Command="{Binding SaveCommand}" Margin="5,5,5,5" Width="30" Height=" 20" />
+            <Button Content="로드" Command="{Binding LoadCommand}" Margin="5,5,5,5" Width="30" Height=" 20"/>
         </StackPanel>
         <TextBlock Text="아래쪽2" Grid.Row="2"/>
     </Grid>
